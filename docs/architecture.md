@@ -1,4 +1,4 @@
-# 🏗️ Architecture
+# Architecture
 
 [← Back to README](../README.md)
 
@@ -9,12 +9,6 @@ How loading a big model on 8GB VRAM works, what the KV cache is, the tuning orde
 ## How it works
 
 ![Big Models on 8GB VRAM – 5 Steps](https://raw.githubusercontent.com/ArinMn/lm-studio-8gb-vram-model-tuning/main/docs/images/how-it-works.svg)
-
-1. **You** — pick a model.
-2. **Settings** — offload + KV.
-3. **LM Studio** — loads the model.
-4. **VRAM** — weights only.
-5. **System RAM** — holds the KV cache.
 
 There is no code in this repo — it is a guide, not a tool. What it describes is the load path inside LM Studio (llama.cpp): the model file is read from disk, the chosen number of layers is placed on the GPU, the rest stays on the CPU, and the KV cache is allocated where the toggle says to put it.
 
@@ -46,13 +40,15 @@ Quantization speed order (slowest to fastest): F32, F16, Q8_0, Q5_1, Q5_0, Q4_K_
 
 ![Big Models on 8GB VRAM – 7 Steps](https://raw.githubusercontent.com/ArinMn/lm-studio-8gb-vram-model-tuning/main/docs/images/tuning-order.svg)
 
-1. **GPU Offload** — first.
-2. **Context Length** — second.
-3. **KV Quality** — third.
-4. **CPU Threads** — fourth.
-5. **MTP** — then tune.
-6. **Measure Tok/s** — verify.
-7. **One Change** — at a time.
+| Step | Setting | When |
+|---|---|---|
+| 1 | GPU Offload | First |
+| 2 | Context Length | Second |
+| 3 | KV Quality | Third |
+| 4 | CPU Threads | Fourth |
+| 5 | MTP | Then tune |
+| 6 | Measure Tok/s | Verify |
+| 7 | One Change | At a time |
 
 Tune in that order because each step changes what the next step can afford: offload decides how much VRAM is left, context decides how big the KV cache gets, and KV quality decides how much RAM that cache needs. Change one setting at a time and measure after each change — more offload is not always faster (Qwen3.8-27B went 5.04 → 7 → 4.4 tok/s as offload went 20 → 30 → 32).
 
@@ -60,12 +56,14 @@ Tune in that order because each step changes what the next step can afford: offl
 
 ## The rules that keep loads from crashing
 
-1. **Offload KV Cache to GPU stays OFF.** Verify it every run — it can flip back ON on reload.
-2. **Offload is a budget, not a target.** If loading fails with `unable to allocate CUDA0 buffer`, lower the offload count.
-3. **KV quality follows context.** At native context 131,072, F16 KV failed to allocate and Q8_0 KV loaded. Larger context means a smaller KV type.
-4. **Unload other models first.** A second loaded model eats the VRAM the first one needs.
-5. **Never use lmstudio-community models.** They crash on LM Studio 0.4.30 Build 1 regardless of settings — the files were verified intact by SHA-256. Use bartowski, Unsloth, ISTA-DASLab, HauhauCS, whitight, or other publishers.
-6. **Qwen3.8-27B 2-bit Q2_K is not recommended** (PPL 7.44, 83.5% same top-p, vs Q4_K_M 6.76/95%). If smaller than Q4_K_M is needed, use Q3_K_M (about 13.4 GB).
+| Rule | Why |
+|---|---|
+| **Offload KV Cache to GPU stays OFF.** Verify it every run — it can flip back ON when the model reloads. | With it ON at a large context and F16 KV, the cache and the weights together do not fit in 8,192 MB and the machine crashes. |
+| **Offload is a budget, not a target.** If loading fails with `unable to allocate CUDA0 buffer`, lower the offload count. | The loader does not spill extra layers to RAM — it fails. |
+| **KV quality follows context.** At native context 131,072, F16 KV failed to allocate and Q8_0 KV loaded. | Larger context means a smaller KV type. |
+| **Unload other models first.** | A second loaded model eats the VRAM the first one needs. |
+| **Never use lmstudio-community models.** They crash on LM Studio 0.4.30 Build 1 regardless of settings — the files were verified intact by SHA-256. Use bartowski, Unsloth, ISTA-DASLab, HauhauCS, whitight, or other publishers. | The model itself is the cause, not the settings. |
+| **Qwen3.8-27B 2-bit Q2_K is not recommended** (PPL 7.44, 83.5% same top-p, vs Q4_K_M 6.76/95%). If smaller than Q4_K_M is needed, use Q3_K_M (about 13.4 GB). | Quality drops too far for the size saved. |
 
 ---
 
