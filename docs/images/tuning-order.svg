@@ -1,53 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-542 -341 1084 642" width="1084" height="642" font-family="Arial, Helvetica, sans-serif">
-<rect x="-10000" y="-10000" width="20000" height="20000" fill="white"/>
-<text x="0" y="-296.0" text-anchor="middle" font-size="34" font-weight="bold" fill="#111111">Big Models on 8GB VRAM – 7 Steps</text>
-<path d="M 173.2 139.5 A 140 140 0 0 0 300.5 12.2" fill="none" stroke="#90CF03" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="311.8,0.9 290.7,64.8 247.9,22.0" fill="#90CF03"/>
-<text x="278.4" y="76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">01</text>
-<line x1="260.0" y1="122.0" x2="260.0" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="260.0" cy="99.0" r="4" fill="#333333"/>
-<text x="260.0" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">GPU Offload</text>
-<text x="260.0" y="194.0" text-anchor="middle" font-size="17" fill="#111111">First</text>
-<path d="M 300.5 -12.2 A 140 140 0 0 0 173.2 -139.5" fill="none" stroke="#85096A" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="161.9,-150.8 225.8,-129.7 183.0,-86.9" fill="#85096A"/>
-<text x="237.2" y="-117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">02</text>
-<line x1="283.0" y1="-99.0" x2="305.0" y2="-99.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="260.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="297.0" y="-107.0" text-anchor="start" font-size="17" font-weight="bold" fill="#111111">Context Length</text>
-<text x="297.0" y="-87.0" text-anchor="start" font-size="17" fill="#111111">Second</text>
-<path d="M 148.8 -139.5 A 140 140 0 0 0 21.5 -12.2" fill="none" stroke="#159794" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="10.2,-0.9 31.3,-64.8 74.1,-22.0" fill="#159794"/>
-<text x="43.6" y="-76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">03</text>
-<line x1="62.0" y1="-122.0" x2="62.0" y2="-166.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="62.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="62.0" y="-168.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">KV Quality</text>
-<text x="62.0" y="-148.0" text-anchor="middle" font-size="17" fill="#111111">Third</text>
-<path d="M -21.5 12.2 A 140 140 0 0 1 -148.8 139.5" fill="none" stroke="#6D7689" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-160.1,150.8 -139.0,86.9 -96.2,129.7" fill="#6D7689"/>
-<text x="-84.8" y="117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">04</text>
-<line x1="-62.0" y1="122.0" x2="-62.0" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-62.0" cy="99.0" r="4" fill="#333333"/>
-<text x="-62.0" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">CPU Threads</text>
-<text x="-62.0" y="194.0" text-anchor="middle" font-size="17" fill="#111111">Fourth</text>
-<path d="M -173.2 139.5 A 140 140 0 0 1 -300.5 12.2" fill="none" stroke="#00A4DE" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-311.8,0.9 -247.9,22.0 -290.7,64.8" fill="#00A4DE"/>
-<text x="-278.4" y="76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">05</text>
-<line x1="-260.0" y1="122.0" x2="-260.0" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-260.0" cy="99.0" r="4" fill="#333333"/>
-<text x="-260.0" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">MTP</text>
-<text x="-260.0" y="194.0" text-anchor="middle" font-size="17" fill="#111111">Then Tune</text>
-<path d="M -300.5 -12.2 A 140 140 0 0 1 -173.2 -139.5" fill="none" stroke="#1A5882" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-161.9,-150.8 -183.0,-86.9 -225.8,-129.7" fill="#1A5882"/>
-<text x="-237.2" y="-117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">06</text>
-<line x1="-283.0" y1="-99.0" x2="-305.0" y2="-99.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-260.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="-297.0" y="-107.0" text-anchor="end" font-size="17" font-weight="bold" fill="#111111">Measure Tok/s</text>
-<text x="-297.0" y="-87.0" text-anchor="end" font-size="17" fill="#111111">Verify</text>
-<path d="M -148.8 -139.5 A 140 140 0 0 1 -21.5 -12.2" fill="none" stroke="#90CF03" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-10.2,-0.9 -74.1,-22.0 -31.3,-64.8" fill="#90CF03"/>
-<text x="-43.6" y="-76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">07</text>
-<line x1="-62.0" y1="-122.0" x2="-62.0" y2="-222.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-62.0" cy="-99.0" r="4" fill="#333333"/>
-<text x="-62.0" y="-224.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">One Change</text>
-<text x="-62.0" y="-204.0" text-anchor="middle" font-size="17" fill="#111111">At a Time</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1200" height="500" fill="white"/>
+<text x="600" y="52" text-anchor="middle" font-size="32" font-weight="bold" fill="#111111">Big Models on 8GB VRAM – 7 Steps</text>
+<polygon points="90,100 332,100 360,155.0 332,210 90,210" fill="#EA580C"/>
+<text x="237.0" y="134" text-anchor="middle" font-size="26" font-weight="bold" fill="white">01</text>
+<text x="237.0" y="166" text-anchor="middle" font-size="19" font-weight="bold" fill="white">GPU Offload</text>
+<text x="237.0" y="190" text-anchor="middle" font-size="15" fill="white">First</text>
+<polygon points="340,100 582,100 610,155.0 582,210 340,210 368,155.0" fill="#D97706"/>
+<text x="487.0" y="134" text-anchor="middle" font-size="26" font-weight="bold" fill="white">02</text>
+<text x="487.0" y="166" text-anchor="middle" font-size="19" font-weight="bold" fill="white">Context Length</text>
+<text x="487.0" y="190" text-anchor="middle" font-size="15" fill="white">Second</text>
+<polygon points="590,100 832,100 860,155.0 832,210 590,210 618,155.0" fill="#0F766E"/>
+<text x="737.0" y="134" text-anchor="middle" font-size="26" font-weight="bold" fill="white">03</text>
+<text x="737.0" y="166" text-anchor="middle" font-size="19" font-weight="bold" fill="white">KV Quality</text>
+<text x="737.0" y="190" text-anchor="middle" font-size="15" fill="white">Third</text>
+<polygon points="840,100 1082,100 1110,155.0 1082,210 840,210 868,155.0" fill="#0D9488"/>
+<text x="987.0" y="134" text-anchor="middle" font-size="26" font-weight="bold" fill="white">04</text>
+<text x="987.0" y="166" text-anchor="middle" font-size="19" font-weight="bold" fill="white">CPU Threads</text>
+<text x="987.0" y="190" text-anchor="middle" font-size="15" fill="white">Fourth</text>
+<path d="M 1110 155 L 1155 155 L 1155 345 L 1110 345" fill="none" stroke="#333333" stroke-width="2"/>
+<polygon points="1110,345 1128,335 1128,355" fill="#333333"/>
+<polygon points="1110,290 868,290 840,345 868,400 1110,400" fill="#0891B2"/>
+<text x="963.0" y="324" text-anchor="middle" font-size="26" font-weight="bold" fill="white">05</text>
+<text x="963.0" y="356" text-anchor="middle" font-size="19" font-weight="bold" fill="white">MTP</text>
+<text x="963.0" y="380" text-anchor="middle" font-size="15" fill="white">Then Tune</text>
+<polygon points="860,290 618,290 590,345 618,400 860,400 832,345" fill="#0284C7"/>
+<text x="713.0" y="324" text-anchor="middle" font-size="26" font-weight="bold" fill="white">06</text>
+<text x="713.0" y="356" text-anchor="middle" font-size="19" font-weight="bold" fill="white">Measure Tok/s</text>
+<text x="713.0" y="380" text-anchor="middle" font-size="15" fill="white">Verify</text>
+<polygon points="610,290 368,290 340,345 368,400 610,400 582,345" fill="#1D4ED8"/>
+<text x="463.0" y="324" text-anchor="middle" font-size="26" font-weight="bold" fill="white">07</text>
+<text x="463.0" y="356" text-anchor="middle" font-size="19" font-weight="bold" fill="white">One Change</text>
+<text x="463.0" y="380" text-anchor="middle" font-size="15" fill="white">At a Time</text>
+<text x="600" y="452" text-anchor="middle" font-size="18" fill="#555555">Each step changes what the next step can afford.</text>
 </svg>
