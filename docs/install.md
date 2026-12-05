@@ -1,10 +1,10 @@
-# 📥 Install in LM Studio
+# Install in LM Studio
 
 [← Back to README](../README.md)
 
 Full setup for loading big models on 8GB VRAM: the model folder rules, the load settings, the Local Server, Bionic, and restart rules.
 
-> **Not LM Studio-only.** This guide covers LM Studio (the host tested live). Bionic shares LM Studio's model folder, so a model placed once is visible in both. Other llama.cpp front ends use the same offload, context, and KV cache settings — only the toggle names differ. See the [Works with](../README.md#works-with) table in the README.
+**Not LM Studio-only.** This guide covers LM Studio (the host tested live). Bionic shares LM Studio's model folder, so a model placed once is visible in both. Other llama.cpp front ends use the same offload, context, and KV cache settings — only the toggle names differ. See the [Works with](../README.md#works-with) table in the README.
 
 ---
 
@@ -58,9 +58,10 @@ Preference: dense models with all parameters active, 26B or higher — **not** M
 
 The verified configs are in [Example output](example-output.md). The short version:
 
-**TwIL-8B:** GPU offload 40/40, context 131,072, K cache Q8_0, V cache Q8_0, Offload KV Cache to GPU **OFF**, CPU threads 8, Flash Attention ON, MTP 3, Keep model loaded ON, mmap ON — 20.45 tok/s.
-
-**Qwen3.8-27B:** GPU offload 30, context 8192, KV F16, Offload KV Cache to GPU **OFF**, CPU threads 8, MTP 3, Reasoning Low + `/no_think`, temperature 1.0, Flash Attention ON, system prompt removed/trimmed, unload other models, mmproj off, Keep model loaded ON, mmap ON, CUDA 12 runtime.
+| Model | Load settings |
+|---|---|
+| **TwIL-8B** | GPU offload 40/40, context 131,072, K cache Q8_0, V cache Q8_0, Offload KV Cache to GPU **OFF**, CPU threads 8, Flash Attention ON, MTP 3, Keep model loaded ON, mmap ON — 20.45 tok/s. |
+| **Qwen3.8-27B** | GPU offload 30, context 8192, KV F16, Offload KV Cache to GPU **OFF**, CPU threads 8, MTP 3, Reasoning Low + `/no_think`, temperature 1.0, Flash Attention ON, system prompt removed/trimmed, unload other models, mmproj off, Keep model loaded ON, mmap ON, CUDA 12 runtime. |
 
 The one setting that matters most: **"Offload KV Cache to GPU" OFF**. With it ON at a large context and F16 KV, the machine crashes or black-screens.
 
@@ -76,9 +77,11 @@ LM Studio's local server controls are under **"Local Server"** in the left sideb
 
 ## 5. Restart rules
 
-- New models are detected live — no restart needed after placing a `.gguf` in the models folder.
-- After changing load settings, unload the model and load it again for the new settings to take effect.
-- If a load crashes the machine, check the Offload KV toggle first, then the offload count — a load that does not fit fails with `unable to allocate CUDA0 buffer` rather than spilling gracefully.
+| Situation | What to do |
+|---|---|
+| New model placed in the models folder | Nothing — new models are detected live, no restart needed. |
+| Load settings changed | Unload the model and load it again for the new settings to take effect. |
+| Load crashed the machine | Check the Offload KV toggle first, then the offload count — a load that does not fit fails with `unable to allocate CUDA0 buffer` rather than spilling gracefully. |
 
 ---
 
