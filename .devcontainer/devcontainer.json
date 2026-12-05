@@ -1,0 +1,1 @@
+{"customizations":{"vscode":{"extensions":["davidanson.vscode-markdownlint"]}},"image":"mcr.microsoft.com/devcontainers/python:3.12","name":"lm-studio-8gb-vram-model-tuning"}
