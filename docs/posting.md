@@ -1,4 +1,4 @@
-# 🚀 Posting
+# Posting
 
 [← Back to README](../README.md)
 
@@ -10,10 +10,10 @@ Repo layout and pre-push checklist for this project.
 
 ```text
 lm-studio-8gb-vram-model-tuning/
-├── README.md               ← this repo's front page (short, visual)
+├── README.md               ← this repo's front page (quickstart first, results up front)
 ├── LICENSE                 ← Apache 2.0, Copyright 2026 Arin Menasakanian
 ├── SECURITY.md             ← supported versions, private vulnerability reporting
-├── social-preview.png      ← 1280x640 banner (title + tagline, dark background)
+├── social-preview.png      ← 1280x640 banner (title + tagline, dark background, chevron strip)
 ├── .github/
 │   ├── dependabot.yml      ← weekly pip + github-actions updates
 │   └── ISSUE_TEMPLATE/
@@ -30,11 +30,11 @@ lm-studio-8gb-vram-model-tuning/
     ├── fix-history.md      ← what broke, what changed, why the settings look this way
     ├── posting.md          ← this page
     └── images/
-        ├── how-it-works.svg    ← snake diagram, 5 steps
-        └── tuning-order.svg    ← snake diagram, 7 steps
+        ├── how-it-works.svg    ← chevron diagram, 5 steps
+        └── tuning-order.svg    ← chevron diagram, 7 steps
 ```
 
-GitHub renders the tables and callouts in these files natively. The snake diagrams are standalone SVG files under `docs/images/`, linked from the README and `docs/architecture.md`.
+GitHub renders the tables and callouts in these files natively. The chevron diagrams are standalone SVG files under `docs/images/`, linked from the README and `docs/architecture.md`.
 
 ---
 
@@ -49,7 +49,7 @@ GitHub renders the tables and callouts in these files natively. The snake diagra
 7. Check that models are called by name and size, never "Recipe A/B/C".
 8. Check that only LM Studio and Bionic carry a ✅ in the Works with table.
 9. Confirm the social preview is 1280x640 with the exact title and tagline.
-10. Confirm the snake diagrams carry the repo name and the real step count, with no watermark, footer, or placeholder text.
+10. Confirm the chevron diagrams carry the repo name and the real step count, with no watermark, footer, or placeholder text.
 
 Suggested repo description:
 

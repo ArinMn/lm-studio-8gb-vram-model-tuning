@@ -1,8 +1,19 @@
-# 📋 Example output
+# Example output
 
 [← Back to README](../README.md)
 
 The full verified load configs for both models, as they run in LM Studio on the reference PC.
+
+---
+
+## Both configs at a glance
+
+| Model | File | Offload | Context | KV cache | Tok/s |
+|---|---|---|---|---|---|
+| **TwIL-8B** | `TwIL-8B-Q4_K_M-balanced.gguf` (4.98 GiB) | 40 of 40 | 131,072 | Q8_0 / Q8_0 | **20.45** |
+| **Qwen3.8-27B** | — | 30 | 8192 | F16 | **7** |
+
+The TwIL-8B file reads as Q5_K_S despite the Q4_K_M filename. The Qwen3.8-27B speed runs were measured at context 120,700, not 8192 — see the sweep below.
 
 ---
 

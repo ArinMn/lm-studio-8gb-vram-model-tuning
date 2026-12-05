@@ -1,4 +1,4 @@
-# 📊 Measured results
+# Measured results
 
 [← Back to README](../README.md)
 
@@ -42,8 +42,10 @@ The major jump is whether the model fits fully on GPU. A model that fits entirel
 
 ## What not to use
 
-- **Qwen3.8-27B 2-bit Q2_K is not recommended** (PPL 7.44, 83.5% same top-p, vs Q4_K_M 6.76/95%). If smaller than Q4_K_M is needed, use Q3_K_M (about 13.4 GB).
-- **lmstudio-community models are not recommended at all.** They crash on LM Studio 0.4.30 Build 1 — files verified intact by SHA-256. See [Fix history](fix-history.md).
+| Do not use | Why |
+|---|---|
+| **Qwen3.8-27B 2-bit Q2_K** | Not recommended (PPL 7.44, 83.5% same top-p, vs Q4_K_M 6.76/95%). If smaller than Q4_K_M is needed, use Q3_K_M (about 13.4 GB). |
+| **lmstudio-community models** | Not recommended at all. They crash on LM Studio 0.4.30 Build 1 — files verified intact by SHA-256. See [Fix history](fix-history.md). |
 
 ---
 
